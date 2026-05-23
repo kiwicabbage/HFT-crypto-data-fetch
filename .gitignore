@@ -1,0 +1,30 @@
+# ── Compiled binaries ─────────────────────────────────────────────────────────
+collector
+collector-linux
+*.exe
+*.out
+
+# ── Secrets — NEVER commit these ──────────────────────────────────────────────
+*.json          # service-account key files
+.env
+.env.local
+.env.production
+# .env.example is intentionally NOT listed here — it is safe to commit
+
+# ── Go toolchain ──────────────────────────────────────────────────────────────
+# go.sum is intentionally tracked (reproducible builds)
+vendor/
+
+# ── macOS ─────────────────────────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ── Linux / AWS ───────────────────────────────────────────────────────────────
+*.log
+*.pid
+
+# ── JetBrains / VS Code ───────────────────────────────────────────────────────
+.idea/
+.vscode/
+*.swp

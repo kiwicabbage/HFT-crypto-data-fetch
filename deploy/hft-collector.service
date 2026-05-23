@@ -1,0 +1,28 @@
+[Unit]
+Description=HFT Orderbook Data Collector (Bybit → GCS)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu
+
+# ── Environment variables ─────────────────────────────────────────────────────
+# Edit this file path after you upload your key:
+Environment="GOOGLE_APPLICATION_CREDENTIALS=/home/ubuntu/hft-collector-key.json"
+Environment="GCS_BUCKET=crypto-hft-data"
+
+# ── Command to run ────────────────────────────────────────────────────────────
+ExecStart=/home/ubuntu/collector --symbol BTCUSDT --depth 50
+
+# ── Restart policy: always restart on crash, wait 5s between retries ─────────
+Restart=always
+RestartSec=5
+
+# ── Logging: output goes to journald (view with: journalctl -u hft-collector) ─
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
