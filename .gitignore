@@ -1,30 +1,17 @@
 # ── Compiled binaries ─────────────────────────────────────────────────────────
-collector
-collector-linux
+# Match only the root-level binary files, not the cmd/collector/ directory
+/collector
+/collector-linux
 *.exe
 *.out
 
-# ── Secrets — NEVER commit these ──────────────────────────────────────────────
-*.json          # service-account key files
-.env
-.env.local
-.env.production
-# .env.example is intentionally NOT listed here — it is safe to commit
-
-# ── Go toolchain ──────────────────────────────────────────────────────────────
-# go.sum is intentionally tracked (reproducible builds)
+# ── Go tool artifacts ─────────────────────────────────────────────────────────
 vendor/
 
-# ── macOS ─────────────────────────────────────────────────────────────────────
+# ── Secrets & credentials ─────────────────────────────────────────────────────
+.env
+*.json
+
+# ── OS noise ─────────────────────────────────────────────────────────────────
 .DS_Store
-.AppleDouble
-.LSOverride
-
-# ── Linux / AWS ───────────────────────────────────────────────────────────────
-*.log
-*.pid
-
-# ── JetBrains / VS Code ───────────────────────────────────────────────────────
-.idea/
-.vscode/
-*.swp
+Thumbs.db

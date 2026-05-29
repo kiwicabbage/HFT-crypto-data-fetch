@@ -16,7 +16,7 @@ build-linux:
 run: build
 	@test -n "$$GCS_BUCKET" || (echo "ERROR: GCS_BUCKET not set" && exit 1)
 	@test -n "$$GOOGLE_APPLICATION_CREDENTIALS" || (echo "ERROR: GOOGLE_APPLICATION_CREDENTIALS not set" && exit 1)
-	./$(BINARY) --symbol BTCUSDT --depth 50
+	./$(BINARY) --symbols BTCUSDT --depth 50
 
 # ── Copy the Linux binary to your AWS VM ────────────────────────────────────
 # Usage: make deploy VM=ubuntu@<your-ec2-ip> KEYPATH=~/.ssh/your-key.pem

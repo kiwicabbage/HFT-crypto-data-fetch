@@ -14,7 +14,7 @@ Environment="GOOGLE_APPLICATION_CREDENTIALS=/home/ubuntu/hft-collector-key.json"
 Environment="GCS_BUCKET=crypto-hft-data"
 
 # ── Command to run ────────────────────────────────────────────────────────────
-ExecStart=/home/ubuntu/collector --symbol BTCUSDT --depth 50
+ExecStart=/home/ubuntu/collector --symbols BTCUSDT --depth 50
 
 # ── Restart policy: always restart on crash, wait 5s between retries ─────────
 Restart=always
