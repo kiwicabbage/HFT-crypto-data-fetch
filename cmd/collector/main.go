@@ -30,10 +30,10 @@ import (
 
 func main() {
 	// ── CLI flags ─────────────────────────────────────────────────────────────
-	bucket   := flag.String("bucket", envOr("GCS_BUCKET", ""), "GCS bucket name (or set GCS_BUCKET env var)")
-	symbols  := flag.String("symbols", envOr("SYMBOLS", "BTCUSDT"), "Comma-separated list of symbols, e.g. BTCUSDT,ETHUSDT,SOLUSDT")
-	depth    := flag.Int("depth", 50, "Orderbook depth (1/50/200/1000)")
-	keyFile  := flag.String("key", envOr("GOOGLE_APPLICATION_CREDENTIALS", ""), "Path to GCS service-account key JSON")
+	bucket := flag.String("bucket", envOr("GCS_BUCKET", ""), "GCS bucket name (or set GCS_BUCKET env var)")
+	symbols := flag.String("symbols", envOr("SYMBOLS", "BTCUSDT"), "Comma-separated list of symbols, e.g. BTCUSDT,ETHUSDT,SOLUSDT")
+	depth := flag.Int("depth", 50, "Orderbook depth (1/50/200/1000)")
+	keyFile := flag.String("key", envOr("GOOGLE_APPLICATION_CREDENTIALS", ""), "Path to GCS service-account key JSON")
 	flag.Parse()
 
 	if *bucket == "" {
@@ -84,11 +84,11 @@ func main() {
 
 		// Each symbol gets its own channel and its own GCS path.
 		// e.g. bybit/linear/ETHUSDT/orderbook50
-		msgCh     := make(chan bybit.RawMessage, 100_000)
+		msgCh := make(chan bybit.RawMessage, 100_000)
 		objPrefix := fmt.Sprintf("bybit/linear/%s/orderbook%d", sym, *depth)
 
 		feed := bybit.New(sym, *depth)
-		w    := writer.New(gcsClient, *bucket, objPrefix)
+		w := writer.New(gcsClient, *bucket, objPrefix)
 
 		// Feed goroutine: WebSocket → channel
 		go feed.Run(ctx, msgCh)

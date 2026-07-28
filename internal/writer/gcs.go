@@ -25,7 +25,7 @@ type GCSWriter struct {
 	bucket    string
 	objPrefix string // e.g. "bybit/linear/BTCUSDT/orderbook50"
 
-	currentHour time.Time    // UTC hour currently being buffered (truncated to hour)
+	currentHour time.Time // UTC hour currently being buffered (truncated to hour)
 	buf         []bybit.RawMessage
 }
 
@@ -130,8 +130,8 @@ func (w *GCSWriter) flush(ctx context.Context, hour time.Time) error {
 	for i := range w.buf {
 		if err := enc.Encode(w.buf[i]); err != nil {
 			// Best effort: close writers and return error.
-			gz.Close()  //nolint:errcheck
-			wc.Close()  //nolint:errcheck
+			gz.Close() //nolint:errcheck
+			wc.Close() //nolint:errcheck
 			return fmt.Errorf("encode message %d: %w", i, err)
 		}
 	}
